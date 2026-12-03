@@ -1,18 +1,18 @@
 {
  "platform": {
-  "surum": "1.3.0"
+  "surum": "1.3.1"
  },
  "uygulamalar": {
   "afi-kod": {
    "ad": "AFİ KOD",
-   "surum": "2.5",
-   "zip": "paketler/afi-kod-2.5.zip",
-   "sha256": "3c0ad02e32d14f3ca97a389398b0a1bef325c155ebfec9c4d18ecaa740e2cc39",
-   "boyut": 817587,
-   "tarih": "2026-11-25",
+   "surum": "2.6",
+   "zip": "paketler/afi-kod-2.6.zip",
+   "sha256": "9f600903980485e3261c6fb9d1cf2cffcb319e52269e11b7a445db1b08d50bea",
+   "boyut": 821295,
+   "tarih": "2026-12-03",
    "notlar": {
-    "tr": "AFİ KOD 2.5: öğrenci numarasıyla giriş, tek tuşla tam varsayılan düzen ve öğrenciye özel düzen, Baştan başla, saklanmayan misafir çalışması, yardım iste, öğretmenden ses ve temizlik komutları, kaymayan ekran",
-    "en": "AFI CODE 2.5: student numbers, one-click full layout reset and per-student layout, start over, guest work not kept, help requests, teacher sound and cleanup commands, stable screen"
+    "tr": "AFİ KOD 2.6: sol panel genişleyince oyun sahnesi de büyür, Çalıştır düğmeleri hep görünür; boş blok yuvası sarı üçgenle gösterilir ve Çalıştır'a basınca hangi bloğun nereye konacağı söylenir (ör. karşılaştır bloğunun sol yuvası); 350 adımın hepsi çözümüyle denendi",
+    "en": "AFI CODE 2.6: the game stage grows with the left panel, Run buttons always visible; empty block slots get a warning and Run explains which block goes where (e.g. the left slot of the compare block); all 350 steps tested with their solutions"
    }
   }
  }

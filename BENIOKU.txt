@@ -6,6 +6,12 @@ TEK KURULUM DOSYASI: afi-sinif-kurulum.exe
 Hem öğretmen hem öğrenci bilgisayarında aynı dosya çalıştırılır; kurulum türü sihirbazda seçilir.
 "Bilgisayarınız korundu" çıkarsa: Ek bilgi > Yine de çalıştır.
 
+SINIF SUNUCUSU OLMADAN (EV, TEK BİLGİSAYAR, USB): afi-kod.exe
+- Sürümler sayfasından afi-kod.exe indirilir ve çift tıklanır. Kurulum, internet, yönetici izni gerekmez.
+- AFİ KOD adres çubuğu olmayan bir pencerede açılır; pencere kapanınca program da kapanır.
+- Kayıtlar: %LOCALAPPDATA%\afikod. USB'de taşımak için exe'nin yanına "afi-kod-veri" adlı boş klasör açın.
+- Öğretmen paneli, numarayla giriş ve uzaktan komutlar yalnızca sınıf kurulumunda vardır.
+
 ÖĞRETMEN BİLGİSAYARI
 1. Kurulum dosyasını açın, "Tüm kullanıcılar için" seçin (yönetici izni; güvenlik duvarı izni kurulumda verilir).
 2. Lisansı kabul edin, kurulum türünde "Öğretmen bilgisayarı (sunucu)" seçin.

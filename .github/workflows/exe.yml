@@ -1,4 +1,4 @@
-# Windows programlarını (afi-sunucu.exe, afi-istemci.exe) GitHub'ın kendi bilgisayarlarında üretir.
+# Windows programlarını (afi-sunucu.exe, afi-istemci.exe, kurulum dosyası ve tek başına AFİ KOD: afi-kod.exe) GitHub'ın kendi bilgisayarlarında üretir.
 # Çalıştırmak için: GitHub > Actions > "Windows programlari" > Run workflow
 # Ayrıca main dalında program kodu değişince kendiliğinden çalışır ve exe'leri Releases sayfasına koyar
 # (sürüm adı afi_sinif/ortak.py içindeki PLATFORM_SURUM'dan alınır, ör. v1.0.0).
@@ -12,6 +12,7 @@ on:
       - "afi_sinif/**"
       - "afi-sunucu.py"
       - "afi-istemci.py"
+      - "afi-kod.py"
       - "tests/**"
       - "tools/ikon/**"
       - "kurulum/**"
@@ -49,6 +50,8 @@ jobs:
         run: pyinstaller --noconfirm --onefile --noconsole --name afi-sunucu --icon tools/ikon/afi-sunucu.ico --hidden-import pystray._win32 --add-data "afi_sinif/panel;afi_sinif/panel" --add-data "afi_sinif/paketler;afi_sinif/paketler" --add-data "tools/ikon/afi-sunucu.ico;afi_sinif/ikon" afi-sunucu.py
       - name: afi-istemci.exe
         run: pyinstaller --noconfirm --onefile --noconsole --name afi-istemci --icon tools/ikon/afi-istemci.ico --add-data "afi_sinif/paketler;afi_sinif/paketler" afi-istemci.py
+      - name: afi-kod.exe (tek başına, sunucusuz)
+        run: pyinstaller --noconfirm --onefile --noconsole --name afi-kod --icon tools/ikon/afi-kod.ico --add-data "afi_sinif/paketler;afi_sinif/paketler" afi-kod.py
       - name: Deneme
         timeout-minutes: 4
         shell: pwsh
@@ -67,6 +70,7 @@ jobs:
           }
           if (-not (Dene "sunucu" "dist\afi-sunucu.exe" @("--deneme", "--tarayici-acma", "--port", "8123", "--veri", "$env:RUNNER_TEMP\sunucu-veri"))) { $hata = $true }
           if (-not (Dene "istemci" "dist\afi-istemci.exe" @("--deneme", "--port", "8124", "--veri", "$env:RUNNER_TEMP\istemci-veri"))) { $hata = $true }
+          if (-not (Dene "afi-kod" "dist\afi-kod.exe" @("--deneme", "--port", "8125", "--veri", "$env:RUNNER_TEMP\afi-kod-veri"))) { $hata = $true }
           Get-ChildItem dist
           if ($hata) { exit 1 }
       - name: Surum numarasi
@@ -127,7 +131,9 @@ jobs:
           name: afi sınıf ${{ steps.surum.outputs.etiket }}
           target_commitish: ${{ github.sha }}
           body: |
-            Tek kurulum dosyası: afi-sinif-kurulum.exe — kurulum sırasında "Öğretmen bilgisayarı (sunucu)" ya da "Öğrenci bilgisayarı (istemci)" seçilir.
+            Sınıf için tek kurulum dosyası: afi-sinif-kurulum.exe — kurulum sırasında "Öğretmen bilgisayarı (sunucu)" ya da "Öğrenci bilgisayarı (istemci)" seçilir.
+            Sunucusuz, kurulumsuz AFİ KOD (ev, tek bilgisayar, USB): afi-kod.exe — çift tıklanır, AFİ KOD kendi penceresinde açılır.
             Kurulum rehberi: https://aydinincekara.github.io/isikcirobot_offline/
           files: |
             dist/afi-sinif-kurulum.exe
+            dist/afi-kod.exe

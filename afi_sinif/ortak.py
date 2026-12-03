@@ -18,7 +18,7 @@ import urllib.request
 import zipfile
 from http.server import BaseHTTPRequestHandler
 
-PLATFORM_SURUM = "1.3.0"
+PLATFORM_SURUM = "1.3.1"
 SISTEM = "afi-sinif"
 VARSAYILAN_PORT = 8000
 ISTEMCI_PORT = 8100
