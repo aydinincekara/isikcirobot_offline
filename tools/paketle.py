@@ -22,7 +22,7 @@ import time
 import zipfile
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ICERIK = ["index.html", "js", "lib", "README.md", "BENIOKU.txt", "afi-kod-kilavuz.docx"]
+ICERIK = ["index.html", "js", "lib", "donanim", "README.md", "BENIOKU.txt", "YASAL.md", "afi-kod-kilavuz.docx"]
 SAKLA = 3
 
 
