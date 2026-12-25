@@ -44,3 +44,7 @@ Program kodu (`afi_sinif/`, `kurulum/`) main dalına gönderilince GitHub exe'le
 
 ## Başka dersler
 Her ders bir uygulama paketidir: zip içinde `afi-paket.json` (`{"uygulama": "...", "ad": "...", "surum": "...", "giris": "index.html"}`) ve uygulama dosyaları. Uygulama, sınıf modunu `/api/v1/` uçlarıyla kullanır (AFİ KOD'daki `js/sinif.js` örnektir).
+
+## afi adı hakkında
+
+afi, bu eğitim projelerinin ve maskot robotunun adıdır. Bu proje ücretsiz bir eğitim çalışmasıdır, ticari amaç taşımaz. Benzer adlı firma ve markalarla bağlantısı yoktur.
